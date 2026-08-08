@@ -1,23 +1,23 @@
-# Incident Solver
+# Database Testing Environment
 
-Minimal deterministic incident-testing API backed by MongoDB and instrumented for New Relic.
+Simple Python and HTML database testing environment backed by MongoDB.
 
 ## Run locally
 
 ```bash
-npm install
-npm start
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
 ```
 
-## Endpoints
+Database helpers live in `db_util.py`. The page lets you create generic tables,
+insert JSON rows, view stored data, and delete rows. In MongoDB, a "table" is a
+collection and a "row" is a document.
 
-- `GET /health` checks the API and MongoDB connection.
-- `POST /test/reset` recreates the deterministic fixtures.
-- `GET /incidents/INC-001` retrieves a fixture.
-- `POST /test/incidents/database-timeout` emits a predictable failure and structured log.
-- `POST /test/incidents/invalid-input` emits a second predictable failure.
+Open `http://localhost:3000` to use the testing environment.
 
 ## Render
 
-Create a Blueprint from this repository using `render.yaml`. Add `MONGODB_URI` and
-`NEW_RELIC_LICENSE_KEY` as secret environment variables in the Render dashboard.
+Create a Blueprint from this repository using `render.yaml`. Add `MONGODB_URI` as
+a secret environment variable in the Render dashboard.
